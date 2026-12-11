@@ -164,7 +164,16 @@ namespace RealisticBrawl.Effects
         {
             string[] names = { "Universal Render Pipeline/Unlit", "SLZ/Mod2x", "Unlit/Transparent", "Sprites/Default", "UI/Default" };
             foreach (var n in names) { var s = Shader.Find(n); if (s != null) return s; }
-            return null;
+            // Quest builds strip unused shaders from Shader.Find: borrow any loaded unlit/transparent one.
+            Shader fallback = null;
+            foreach (var sh in Resources.FindObjectsOfTypeAll<Shader>())
+            {
+                if (sh == null) continue;
+                string n = sh.name.ToLowerInvariant();
+                if (n.Contains("unlit") && (n.Contains("transparent") || n.Contains("universal"))) return sh;
+                if (fallback == null && (n.Contains("unlit") || n.Contains("particle"))) fallback = sh;
+            }
+            return fallback;
         }
 
         public static Material MakeMat(Texture2D tex, Color tint)
@@ -186,8 +195,11 @@ namespace RealisticBrawl.Effects
             return m;
         }
 
+        public static bool Built { get; private set; }
+
         public static void Build()
         {
+            if (Built) return;
             _r = new System.Random(1337);
             BloodSplat = MakeBloodSplat(256);
             BloodDrip = MakeDrip(128);
@@ -211,6 +223,7 @@ namespace RealisticBrawl.Effects
             Quad.triangles = new[] { 0, 2, 1, 2, 3, 1 };
             Quad.normals = new[] { -Vector3.forward, -Vector3.forward, -Vector3.forward, -Vector3.forward };
             Quad.RecalculateBounds();
+            Built = true;
         }
     }
 

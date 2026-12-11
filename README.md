@@ -42,7 +42,11 @@ dotnet build -c Release -p:BonelabDir=$PWD/BonelabQuest
 ls -l bin/Release/RealisticBrawl.dll     # expect well under 500 KB
 ```
 
-## Install (Quest 2)
+## Install (Quest 2, no PC)
+Download `RealisticBrawl.dll` from Releases in the Quest browser, then with a file manager move it to
+`/storage/emulated/0/MelonLoader/com.StressLevelZero.BONELAB/Mods/` (next to BoneLib.dll).
+
+## Install (with adb)
 ```bash
 adb push bin/Release/RealisticBrawl.dll /sdcard/Android/data/com.StressLevelZero.BONELAB/files/Mods/
 ```

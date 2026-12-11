@@ -44,7 +44,6 @@ namespace RealisticBrawl
         {
             ModConfig.Init();
             CombatFoleyEngine.Build();
-            DecalFactory.Build();
             ModConfig.BuildMenu();
 
             EuphoriaRagdollController.Init();
@@ -67,6 +66,7 @@ namespace RealisticBrawl
             try
             {
                 CombatFoleyEngine.PrewarmPool();
+                DecalFactory.Build();   // after the first scene so the game's shaders are loaded
                 if (!_ready)
                 {
                     PunchBloodAndFists.Init();

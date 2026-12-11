@@ -85,7 +85,7 @@ namespace RealisticBrawl.Physics
                                 (clutching && ((clutchHand == Part.LHand && IsLArm(p)) || (clutchHand == Part.RHand && IsRArm(p))));
                 if (reachArm && !ko) pw *= 0.1f;
 
-                GameApi.SetMuscleWeight(m, mw);
+                GameApi.SetMuscleWeight(m, mw * Mathf.Lerp(0.25f, 1f, Mathf.Clamp01(pw)));
                 GameApi.SetPinWeight(m, pw);
             }
             GameApi.SetGlobalPin(s.Puppet, ko ? 0f : 1f);

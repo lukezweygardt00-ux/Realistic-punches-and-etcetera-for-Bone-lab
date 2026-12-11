@@ -1,6 +1,5 @@
 name: Build mod
 on:
-  push:
   workflow_dispatch:
 permissions:
   contents: write

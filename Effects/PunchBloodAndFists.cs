@@ -101,8 +101,7 @@ namespace RealisticBrawl.Effects
             main.gravityModifier = 1.0f;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             var em = _mist.emission; em.enabled = false;
-            var shape = _mist.shape; shape.enabled = false;
-            var col = _mist.collision; col.enabled = true; col.type = ParticleSystemCollisionType.World; col.bounce = 0f; col.lifetimeLoss = 1f;
+            var col = _mist.collision; col.enabled = true; col.type = ParticleSystemCollisionType.World; col.bounce = 0f;
             var r = go.GetComponent<ParticleSystemRenderer>();
             r.sharedMaterial = DecalFactory.MakeMat(DecalFactory.BloodSplat, Color.white);
         }

@@ -4,7 +4,9 @@ using Il2CppSLZ.Marrow.AI;
 using Il2CppSLZ.Marrow.PuppetMasta;
 using MelonLoader;
 using UnityEngine;
-using UnityEngine.XR;
+using InputDevices = UnityEngine.XR.InputDevices;
+using XRNode = UnityEngine.XR.XRNode;
+using Hand = Il2CppSLZ.Marrow.Hand;
 
 namespace RealisticBrawl.Core
 {
@@ -47,15 +49,26 @@ namespace RealisticBrawl.Core
             return res;
         }
 
-        public static Rigidbody MuscleRb(Muscle m) => m.rigidbody;
+        public static Rigidbody MuscleRb(Muscle m)
+        {
+            try
+            {
+                var mb = m.marrowBody;
+                if (mb == null) return null;
+                try { var rb = mb._rigidbody; if (rb != null) return rb; } catch { }
+                return mb.GetComponent<Rigidbody>();   // registration only, never per frame
+            }
+            catch { return null; }
+        }
         public static Transform MuscleTarget(Muscle m) => m.target;
         public static float GetMuscleWeight(Muscle m) => m.props.muscleWeight;
-        public static float GetPinWeight(Muscle m) => m.props.pinWeight;
+        // Marrow's PuppetMaster has no pin weight: "pin" is folded into muscleWeight by the Euphoria controller.
+        public static float GetPinWeight(Muscle m) => 1f;
         public static void SetMuscleWeight(Muscle m, float w) => m.props.muscleWeight = w;
-        public static void SetPinWeight(Muscle m, float w) => m.props.pinWeight = w;
+        public static void SetPinWeight(Muscle m, float w) { }
 
-        public static void SetGlobalPin(PuppetMaster pm, float w) => pm.pinWeight = w;
-        public static float GetGlobalPin(PuppetMaster pm) => pm.pinWeight;
+        public static void SetGlobalPin(PuppetMaster pm, float w) { }
+        public static float GetGlobalPin(PuppetMaster pm) => 1f;
         public static void SetGlobalMuscle(PuppetMaster pm, float w) => pm.muscleWeight = w;
 
         public static void Kill(AIBrain b, PuppetMaster pm)
